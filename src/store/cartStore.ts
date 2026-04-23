@@ -46,4 +46,9 @@ export const useCartStore = create<CartState>((set) => ({
     const res = await API.get("/cart");
     set({ cart: res.data });
   },
+  checkout: async () => {
+  await API.post("/orders/checkout");
+  const res = await API.get("/cart");
+  set({ cart: res.data });
+},
 }));

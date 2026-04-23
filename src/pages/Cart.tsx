@@ -2,7 +2,11 @@ import { useEffect } from "react";
 import { useCartStore } from "../store/cartStore";
 
 export default function Cart() {
-  const { cart, fetchCart, updateCart, removeItem } = useCartStore();
+  const cart = useCartStore((s) => s.cart);
+  const fetchCart = useCartStore((s) => s.fetchCart);
+  const updateCart = useCartStore((s) => s.updateCart);
+  const removeItem = useCartStore((s) => s.removeItem);
+  const checkout = useCartStore((s) => s.checkout);
 
   useEffect(() => {
     fetchCart();
@@ -37,6 +41,13 @@ export default function Cart() {
       ))}
 
       <h3>Total: Rs. {total}</h3>
+
+      <button
+        onClick={checkout}
+        style={{ marginTop: 20, padding: 10 }}
+      >
+        Checkout
+      </button>
     </div>
   );
 }
